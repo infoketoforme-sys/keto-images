@@ -1,0 +1,71 @@
+<style>
+.pc{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:20px;margin:22px 0}
+.pc label,.pc legend{display:block;font-weight:700;color:#14532d;margin:0 0 6px;padding:0}
+.pc fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+.pc .row{display:flex;gap:10px;flex-wrap:wrap}
+.pc input[type=number]{flex:1 1 90px;min-width:0;width:100%;font-size:18px;padding:12px;border:1px solid #6b7280;border-radius:8px;background:#fff;color:#1f2937;box-sizing:border-box}
+.pc .opt{flex:1 1 210px;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #9ca3af;border-radius:8px;padding:12px;font-weight:400;color:#1f2937;margin:0;cursor:pointer}
+.pc .opt.sm{flex:1 1 90px}
+.pc .opt:has(input:checked){border-color:#14532d;box-shadow:0 0 0 1px #14532d}
+.pc button{width:100%;min-height:50px;border:0;border-radius:10px;background:#c2410c;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.pc button:focus-visible,.pc input:focus-visible{outline:3px solid #14532d;outline-offset:2px}
+.pc-out{margin-top:18px;background:#fff;border-left:4px solid #16a34a;border-radius:8px;padding:16px}
+.pc-out .big{font-size:32px;font-weight:800;color:#14532d;line-height:1.2;margin:0 0 6px}
+.pc-out p{margin:0 0 10px}
+.pc [hidden]{display:none!important}
+</style>
+<p><strong>Quick answer:</strong> Many adults over 50 do well with about 1.0 to 1.2 grams of protein per kilogram of body weight a day. While losing weight on a GLP-1 medication, experts have proposed 1.2 to 1.6 grams. Enter your details to see that in grams per day and per meal.</p>
+<div class="pc" id="pc">
+<form id="pcf" novalidate>
+<fieldset><legend>Units</legend><div class="row"><label class="opt sm"><input type="radio" name="u" value="us" checked> lb, ft</label><label class="opt sm"><input type="radio" name="u" value="m"> kg, cm</label></div></fieldset>
+<fieldset><legend>Your goal</legend><div class="row"><label class="opt"><input type="radio" name="g" value="keep" checked> Keep my muscle at 50+</label><label class="opt"><input type="radio" name="g" value="glp"> Losing weight on a GLP-1</label></div></fieldset>
+<fieldset><label for="pcw">Weight (<span id="pcwu">lb</span>)</label><input type="number" id="pcw" inputmode="decimal" min="1"></fieldset>
+<fieldset id="pcus"><legend>Height</legend><div class="row"><input type="number" id="pcft" inputmode="numeric" placeholder="feet" aria-label="Height, feet"><input type="number" id="pcin" inputmode="numeric" placeholder="inches" aria-label="Height, inches"></div></fieldset>
+<fieldset id="pcm" hidden><label for="pccm">Height (cm)</label><input type="number" id="pccm" inputmode="decimal"></fieldset>
+<fieldset><legend>Do you have kidney disease, or has a doctor told you to limit protein?</legend><div class="row"><label class="opt sm"><input type="radio" name="k" value="n"> No</label><label class="opt sm"><input type="radio" name="k" value="y"> Yes or not sure</label></div></fieldset>
+<button type="submit">Calculate my protein</button>
+</form>
+<div class="pc-out" id="pco" role="status" aria-live="polite" hidden></div>
+</div>
+<p>Your answers stay on this page. We don't save or send them.</p>
+<p>Need meals that get you there? Get our <a href="https://free.keto-for.me/">free high-protein keto recipes</a>: 15 low-carb meals with protein and net carbs listed per serving.</p>
+<h2>How much protein do you need by body weight?</h2>
+<p>This table uses your actual weight. If your BMI is over 25, the calculator gives a lower figure, for the reason explained below.</p>
+<table><thead><tr><th>Body weight</th><th>Over 50, daily</th><th>Losing weight on a GLP-1, daily</th></tr></thead><tbody><tr><td>120 lb (54 kg)</td><td>54–65 g</td><td>65–87 g</td></tr><tr><td>140 lb (64 kg)</td><td>64–76 g</td><td>76–102 g</td></tr><tr><td>160 lb (73 kg)</td><td>73–87 g</td><td>87–116 g</td></tr><tr><td>180 lb (82 kg)</td><td>82–98 g</td><td>98–131 g</td></tr><tr><td>200 lb (91 kg)</td><td>91–109 g</td><td>109–145 g</td></tr></tbody></table>
+<h2>How the calculator works</h2>
+<ul>
+<li><strong>Over 50:</strong> 1.0 to 1.2 g per kg a day, from the <a href="https://pubmed.ncbi.nlm.nih.gov/23867520/" target="_blank" rel="noopener">PROT-AGE study group (2013)</a>. That advice was written for people over 65, so treat it as a guide if you are 50 to 64.</li>
+<li><strong>GLP-1 weight loss:</strong> 1.2 to 1.6 g per kg a day, the range discussed in a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12125019/" target="_blank" rel="noopener">2025 joint advisory from four US medical and nutrition groups</a>. It also mentions 80 to 120 g a day as a simpler target.</li>
+<li><strong>Body weight:</strong> the same advisory says actual weight can overestimate needs in people with obesity, and that the best method is unclear. Above a BMI of 25, we count only a quarter of the extra weight. This is our simplified estimate, so we show the actual-weight figure too.</li>
+</ul>
+<h2>Easy ways to reach your number</h2>
+<p>Eat the protein on your plate first, especially if a GLP-1 has lowered your appetite. Approximate amounts:</p>
+<ul><li>3 oz cooked chicken breast: 26 g</li><li>1 cup low-fat cottage cheese: 24 g</li><li>3 oz cooked salmon: about 20 g</li><li>7 oz plain Greek yogurt: about 20 g</li><li>2 large eggs: 12 g</li></ul>
+<p>Protein works best alongside strength training. See our guide to <a href="/2026/12/muscle-loss-after-50-best-supplements.html">muscle loss after 50</a> and the <a href="/2026/12/keto-meal-plan-for-women-over-50-7-day.html">7-day keto meal plan for women over 50</a>.</p>
+<h2>FAQ</h2>
+<h3>Can I eat too much protein?</h3>
+<p>The 2025 advisory says to avoid staying at or above 2 g per kg a day for long periods. People with kidney disease often need less protein, so they should follow their care team's number.</p>
+<h3>Should I count protein from all foods?</h3>
+<p>Yes. Meat, fish, eggs, dairy, tofu, nuts and vegetables all count toward your daily total.</p>
+<p><em>This tool gives a general estimate for adults, not medical advice. Talk to your doctor or a registered dietitian before changing your diet, and never stop or change a medication on your own.</em></p>
+<script>
+//<![CDATA[
+(function(){
+function calc(kg,m,goal){var b=kg/(m*m),n=25*m*m,ref=b>25?n+0.25*(kg-n):kg,r=goal==='glp'?[1.2,1.6]:[1.0,1.2];return{bmi:b,lo:Math.round(ref*r[0]),hi:Math.round(ref*r[1]),alo:Math.round(kg*r[0]),ahi:Math.round(kg*r[1])};}
+if(typeof module!=='undefined'){module.exports=calc;return;}
+var $=function(i){return document.getElementById(i)},f=$('pcf'),o=$('pco');
+function val(n){var e=f.querySelector('input[name='+n+']:checked');return e?e.value:'';}
+function show(h){o.innerHTML=h;o.hidden=false;o.scrollIntoView({block:'nearest'});}
+f.addEventListener('change',function(e){if(e.target.name==='u'){var m=val('u')==='m';$('pcm').hidden=!m;$('pcus').hidden=m;$('pcwu').textContent=m?'kg':'lb';$('pcw').value='';}o.hidden=true;});
+f.addEventListener('submit',function(e){e.preventDefault();
+var metric=val('u')==='m',w=parseFloat($('pcw').value),kg=metric?w:w*0.45359237,ht=metric?parseFloat($('pccm').value)/100:(parseFloat($('pcft').value)*12+(parseFloat($('pcin').value)||0))*0.0254;
+if(!(kg>=35)||!(kg<=320)||!(ht>=1.2)||!(ht<=2.3)){show('<p>Please check your weight and height, then try again.</p>');return;}
+if(!val('k')){show('<p>Please answer the kidney question so we can give you a safe result.</p>');return;}
+if(val('k')==='y'){show('<p><strong>Please ask your doctor for your number.</strong></p><p>With kidney disease, extra protein can be harmful, so a general calculator is not the right tool for you.</p>');return;}
+var r=calc(kg,ht,val('g'));
+if(r.bmi<18.5){show('<p><strong>Please talk to your doctor or a dietitian first.</strong></p><p>Your weight is low for your height, so you need personal advice rather than a general estimate.</p>');return;}
+show('<p class="big">'+r.lo+'–'+r.hi+' g a day</p><p>That is about <strong>'+Math.round(r.lo/3)+'–'+Math.round(r.hi/3)+' g per meal</strong> over three meals.</p>'+(r.bmi>25?'<p>Based on your full actual weight, it would be '+r.alo+'–'+r.ahi+' g. Ask your doctor or dietitian which fits you.</p>':'')+'<p><a href="https://free.keto-for.me/"><strong>Get 15 free high-protein recipes →</strong></a></p>');
+});
+})();
+//]]>
+</script>
