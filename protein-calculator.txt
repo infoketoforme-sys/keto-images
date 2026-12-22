@@ -15,7 +15,7 @@
 .pc [hidden]{display:none!important}
 </style>
 <p><strong>Quick answer:</strong> Many adults over 50 do well with about 1.0 to 1.2 grams of protein per kilogram of body weight a day. While losing weight on a GLP-1 medication, experts have proposed 1.2 to 1.6 grams. Enter your details to see that in grams per day and per meal.</p>
-<div class="pc" id="pc">
+<div class="pc" id="pc" data-clarity-mask="true">
 <form id="pcf" novalidate>
 <fieldset><legend>Units</legend><div class="row"><label class="opt sm"><input type="radio" name="u" value="us" checked> lb, ft</label><label class="opt sm"><input type="radio" name="u" value="m"> kg, cm</label></div></fieldset>
 <fieldset><legend>Your goal</legend><div class="row"><label class="opt"><input type="radio" name="g" value="keep" checked> Keep my muscle at 50+</label><label class="opt"><input type="radio" name="g" value="glp"> Losing weight on a GLP-1</label></div></fieldset>
@@ -27,7 +27,7 @@
 </form>
 <div class="pc-out" id="pco" role="status" aria-live="polite" hidden></div>
 </div>
-<p>Your answers stay on this page. We don't save or send them.</p>
+<p>The calculation runs in your browser. We don't ask for your name or store your result.</p>
 <p>Need meals that get you there? Get our <a href="https://free.keto-for.me/">free high-protein keto recipes</a>: 15 low-carb meals with protein and net carbs listed per serving.</p>
 <h2>How much protein do you need by body weight?</h2>
 <p>This table uses your actual weight. If your BMI is over 25, the calculator gives a lower figure, for the reason explained below.</p>
