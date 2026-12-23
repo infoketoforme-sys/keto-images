@@ -7,11 +7,13 @@
 .pc .opt{flex:1 1 210px;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #9ca3af;border-radius:8px;padding:12px;font-weight:400;color:#1f2937;margin:0;cursor:pointer}
 .pc .opt.sm{flex:1 1 90px}
 .pc .opt:has(input:checked){border-color:#14532d;box-shadow:0 0 0 1px #14532d}
-.pc button{width:100%;min-height:50px;border:0;border-radius:10px;background:#c2410c;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.pc button{width:100%;min-height:50px;border:0;border-radius:10px;background:#ea580c;color:#fff;font-size:19px;font-weight:700;cursor:pointer}
 .pc button:focus-visible,.pc input:focus-visible{outline:3px solid #14532d;outline-offset:2px}
 .pc-out{margin-top:18px;background:#fff;border-left:4px solid #16a34a;border-radius:8px;padding:16px}
 .pc-out .big{font-size:32px;font-weight:800;color:#14532d;line-height:1.2;margin:0 0 6px}
 .pc-out p{margin:0 0 10px}
+.pc button.pc-share{background:#fff;color:#14532d;border:2px solid #14532d;font-size:17px}
+.pc-out .pc-note{font-size:14px;color:#4b5563;margin:0}
 .pc [hidden]{display:none!important}
 </style>
 <p><strong>Quick answer:</strong> Many adults over 50 do well with about 1.0 to 1.2 grams of protein per kilogram of body weight a day. While losing weight on a GLP-1 medication, experts have proposed 1.2 to 1.6 grams. Enter your details to see that in grams per day and per meal.</p>
@@ -56,6 +58,11 @@ if(typeof module!=='undefined'){module.exports=calc;return;}
 var $=function(i){return document.getElementById(i)},f=$('pcf'),o=$('pco');
 function val(n){var e=f.querySelector('input[name='+n+']:checked');return e?e.value:'';}
 function show(h){o.innerHTML=h;o.hidden=false;o.scrollIntoView({block:'nearest'});}
+o.addEventListener('click',function(e){if(!e.target.classList.contains('pc-share'))return;var u='https://www.keto-for.me/p/protein-calculator-for-over-50-glp-1.html',n=o.querySelector('.pc-note');function msg(t){n.textContent=t;}
+if(navigator.share){navigator.share({title:'Protein calculator for over 50 and GLP-1 users',url:u}).catch(function(){});}
+else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){msg('Link copied.');},function(){msg('Copy this link: '+u);});}
+else{msg('Copy this link: '+u);}
+if(typeof window.gtag==='function'){window.gtag('event','share',{content_type:'calculator'});}});
 f.addEventListener('change',function(e){if(e.target.name==='u'){var m=val('u')==='m';$('pcm').hidden=!m;$('pcus').hidden=m;$('pcwu').textContent=m?'kg':'lb';$('pcw').value='';}o.hidden=true;});
 f.addEventListener('submit',function(e){e.preventDefault();
 var metric=val('u')==='m',w=parseFloat($('pcw').value),kg=metric?w:w*0.45359237,ht=metric?parseFloat($('pccm').value)/100:(parseFloat($('pcft').value)*12+(parseFloat($('pcin').value)||0))*0.0254;
@@ -64,7 +71,7 @@ if(!val('k')){show('<p>Please answer the kidney question so we can give you a sa
 if(val('k')==='y'){show('<p><strong>Please ask your doctor for your number.</strong></p><p>With kidney disease, extra protein can be harmful, so a general calculator is not the right tool for you.</p>');return;}
 var r=calc(kg,ht,val('g'));
 if(r.bmi<18.5){show('<p><strong>Please talk to your doctor or a dietitian first.</strong></p><p>Your weight is low for your height, so you need personal advice rather than a general estimate.</p>');return;}
-show('<p class="big">'+r.lo+'–'+r.hi+' g a day</p><p>That is about <strong>'+Math.round(r.lo/3)+'–'+Math.round(r.hi/3)+' g per meal</strong> over three meals.</p>'+(r.bmi>25?'<p>Based on your full actual weight, it would be '+r.alo+'–'+r.ahi+' g. Ask your doctor or dietitian which fits you.</p>':'')+'<p><a href="https://free.keto-for.me/"><strong>Get 15 free high-protein recipes →</strong></a></p>');
+show('<p class="big">'+r.lo+'–'+r.hi+' g a day</p><p>That is about <strong>'+Math.round(r.lo/3)+'–'+Math.round(r.hi/3)+' g per meal</strong> over three meals.</p>'+(r.bmi>25?'<p>Based on your full actual weight, it would be '+r.alo+'–'+r.ahi+' g. Ask your doctor or dietitian which fits you.</p>':'')+'<p><a href="https://free.keto-for.me/"><strong>Get 15 free high-protein recipes →</strong></a></p><p><button type="button" class="pc-share">Share this calculator</button></p><p class="pc-note" aria-live="polite">Shares the page link only, never your numbers.</p>');
 });
 })();
 //]]>
